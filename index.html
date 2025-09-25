@@ -13,8 +13,8 @@
             --color-text-primary: #FFFFFF;
             --color-text-secondary: #CCCCCC;
             --color-muted: #888888;
-            --color-accent-gold: #d77f1e; /* Cambiado de #D4AF37 a #d77f1e */
-            --color-accent-gold-variant: #b86a15; /* Variante más oscura del nuevo color */
+            --color-accent-gold: #d77f1e;
+            --color-accent-gold-variant: #b86a15;
             --color-accent-link: #4A90E2;
             --color-success: #0E9F6E;
             --color-danger: #D32F2F;
@@ -100,6 +100,7 @@
             line-height: var(--body-line-height);
             color: var(--color-text-primary);
             background-color: var(--color-background);
+            overflow-x: hidden;
         }
         
         h1 {
@@ -138,7 +139,7 @@
             padding: var(--space-8) 0;
         }
         
-        /* Navegación */
+        /* Navegación - MEJORADO PARA RESPONSIVE */
         nav {
             height: 72px;
             display: flex;
@@ -152,6 +153,7 @@
             background-color: var(--color-background);
             box-shadow: var(--elev-1);
             z-index: 1000;
+            transition: all 0.3s ease;
         }
         
         .logo {
@@ -159,6 +161,7 @@
             font-weight: 700;
             color: var(--color-text-primary);
             text-decoration: none;
+            z-index: 1001;
         }
         
         .logo span {
@@ -169,6 +172,7 @@
             display: flex;
             list-style: none;
             gap: var(--space-6);
+            transition: all 0.3s ease;
         }
         
         .nav-links a {
@@ -176,13 +180,95 @@
             color: var(--color-text-primary);
             font-weight: 600;
             transition: color 0.3s;
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-sm);
         }
         
         .nav-links a:hover {
             color: var(--color-accent-link);
+            background-color: rgba(255, 255, 255, 0.05);
         }
         
-        /* Hero */
+        /* Menú Hamburguesa para móviles */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: var(--space-2);
+            z-index: 1001;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--color-text-primary);
+            margin: 2px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+        
+        /* Estilos responsive para navegación */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background-color: var(--color-background);
+                flex-direction: column;
+                align-items: center;
+                padding: var(--space-6) 0;
+                gap: var(--space-5);
+                box-shadow: var(--elev-2);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links a {
+                padding: var(--space-3) var(--space-5);
+                width: 90%;
+                text-align: center;
+                font-size: var(--body-lg-size);
+            }
+            
+            /* Animación del menú hamburguesa */
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+        }
+        
+        /* Ajustes adicionales para tablets */
+        @media (max-width: 1024px) {
+            .nav-links {
+                gap: var(--space-4);
+            }
+            
+            .nav-links a {
+                font-size: var(--small-size);
+                padding: var(--space-2) var(--space-3);
+            }
+        }
+        
+        /* Hero - MEJORADO PARA RESPONSIVE */
         .hero {
             padding: calc(var(--space-8) + 72px) 0 var(--space-8);
             text-align: left;
@@ -190,28 +276,29 @@
         }
         
         .hero h1 {
-            font-size: var(--display-1-size);
+            font-size: clamp(32px, 8vw, var(--display-1-size));
             line-height: var(--display-1-line-height);
             font-weight: var(--display-1-weight);
             letter-spacing: var(--display-1-letter-spacing);
             margin-bottom: var(--space-5);
-            max-width: 800px;
+            max-width: 100%;
         }
         
         .hero p {
-            font-size: var(--body-lg-size);
+            font-size: clamp(16px, 4vw, var(--body-lg-size));
             line-height: var(--body-lg-line-height);
             color: var(--color-text-secondary);
-            max-width: 600px;
+            max-width: 100%;
             margin-bottom: var(--space-7);
         }
         
         .hero-buttons {
             display: flex;
             gap: var(--space-4);
+            flex-wrap: wrap;
         }
         
-        /* Botones */
+        /* Botones - MEJORADO PARA RESPONSIVE */
         .btn {
             display: inline-block;
             padding: 12px 20px;
@@ -222,6 +309,8 @@
             transition: all 0.3s;
             border: none;
             font-size: var(--body-size);
+            text-align: center;
+            min-width: 140px;
         }
         
         .btn-primary {
@@ -240,6 +329,7 @@
             color: var(--color-accent-link);
             text-decoration: underline;
             padding: 0;
+            min-width: auto;
         }
         
         .btn:hover {
@@ -252,6 +342,37 @@
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
+        }
+        
+        /* Ajustes responsive para botones */
+        @media (max-width: 768px) {
+            .btn {
+                padding: 10px 16px;
+                font-size: var(--small-size);
+                min-width: 120px;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-buttons .btn {
+                flex: 1;
+                min-width: 140px;
+                max-width: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 280px;
+            }
         }
         
         /* Cards */
@@ -281,7 +402,7 @@
             margin-bottom: var(--space-3);
         }
         
-        /* Grid */
+        /* Grid - MEJORADO PARA RESPONSIVE */
         .grid {
             display: grid;
             gap: var(--space-5);
@@ -493,10 +614,17 @@
     </style>
 </head>
 <body>
-    <!-- Navegación -->
+    <!-- Navegación MEJORADA -->
     <nav>
         <a href="#" class="logo">Naranja <span>Music</span></a>
-        <ul class="nav-links">
+        
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <ul class="nav-links" id="nav-links">
             <li><a href="#servicios">Servicios</a></li>
             <li><a href="#portafolio">Portafolio</a></li>
             <li><a href="#testimonios">Testimonios</a></li>
@@ -627,7 +755,7 @@
                     <p><strong>Horario:</strong> Lunes a Viernes, 9:00 - 18:00</p>
                     
                     <h3 class="mt-6">Síguenos</h3>
-                    <div style="display: flex; gap: var(--space-4); margin-top: var(--space-4);">
+                    <div style="display: flex; gap: var(--space-4); margin-top: var(--space-4); flex-wrap: wrap;">
                         <a href="https://www.instagram.com/naranja_music_?igsh=Z3cxZ2FmajcxdHcz" target="_blank" class="btn btn-outline">Instagram</a>
                         <a href="https://www.youtube.com/channel/UCP8DlYEsm0HYWo4KPqRiXqg" target="_blank" class="btn btn-outline">YouTube</a>
                     </div>
@@ -736,6 +864,25 @@
     </footer>
 
     <script>
+        // Menú hamburguesa para móviles
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileMenu.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Cerrar menú al hacer clic en un enlace (solo en móviles)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    mobileMenu.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
         // Smooth scroll para enlaces de navegación
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -834,6 +981,14 @@
                 formMessage.style.display = 'none';
             }, 5000);
         }
+        
+        // Ajustar comportamiento del menú al redimensionar la ventana
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                mobileMenu.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
     </script>
 </body>
 </html>
